@@ -1,0 +1,14 @@
+{
+    "categories":[
+        {
+            "id":"1",
+            "name":"Praias",
+            "description":"Melhores praias"
+        },
+        {
+            "id":"2",
+            "name":"Montanhas",
+            "description":"Melhores montanhas"
+        }
+    ]
+}

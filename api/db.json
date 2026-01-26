@@ -1,14 +1,35 @@
 {
-    "categories":[
-        {
-            "id":"1",
-            "name":"Praias",
-            "description":"Melhores praias"
-        },
-        {
-            "id":"2",
-            "name":"Montanhas",
-            "description":"Melhores montanhas"
-        }
-    ]
+  "places": [
+    {
+      "id": "5b40",
+      "name": "teste",
+      "category": "Beach",
+      "location": "Ubatuba-SP",
+      "urlPhoto": "https://www.curiosidadesdeubatuba.com.br/ubatuba/wp-content/uploads/2017/06/Praia-Grande-de-Ubatuba.jpg",
+      "review": 5
+    },
+    {
+      "id": "5703",
+      "name": "test-token",
+      "category": "Beach",
+      "location": "Ubatuba-SP",
+      "urlPhoto": "https://www.curiosidadesdeubatuba.com.br/ubatuba/wp-content/uploads/2017/06/Praia-Grande-de-Ubatuba.jpg",
+      "review": 5
+    },
+    {
+      "id": "5704",
+      "name": "test-token",
+      "category": "Beach",
+      "location": "Ubatuba-SP",
+      "urlPhoto": "https://www.curiosidadesdeubatuba.com.br/ubatuba/wp-content/uploads/2017/06/Praia-Grande-de-Ubatuba.jpg",
+      "review": 5
+    }
+  ],
+  "categories": [
+    {
+      "id": "6081",
+      "name": "Beach",
+      "description": "The best beach for your family"
+    }
+  ]
 }

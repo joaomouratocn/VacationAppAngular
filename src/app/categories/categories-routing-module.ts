@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { Categories } from './categories/categories';
 
 const routes: Routes = [
-  {path:'', component:Categories}
+  {path:'', component:Categories, pathMatch:'full'}
 ];
 
 @NgModule({

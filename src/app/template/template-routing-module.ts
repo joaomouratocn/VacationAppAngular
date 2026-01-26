@@ -3,14 +3,26 @@ import { RouterModule, Routes } from '@angular/router';
 import { Layout } from './layout/layout';
 
 const routes: Routes = [
-  {path:'', 
+  {path:'pages', 
     component:Layout, 
     children:[
       {
         path:'categories', 
-        loadChildren: () => import('../categories/categories-module').then(m => m.CategoriesModule)
-      }]
-    }
+        loadChildren: () => import('../categories/categories-module').then(m => m.CategoriesModule),
+        pathMatch:'full'
+      },
+      {
+        path:'places', 
+        loadChildren: () => import('../places/places-module').then(m => m.PlacesModule),
+        pathMatch:'full'
+      },
+      {
+        path:'galery', 
+        loadChildren: () => import('../galery/galery-module').then(m => m.GaleryModule),
+        pathMatch:'full'
+      }
+    ]
+  },
 ];
 
 @NgModule({

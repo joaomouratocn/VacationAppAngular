@@ -1,0 +1,85 @@
+<div class="p-6 max-w-lg mx-auto bg-white shadow-lg rounded-lg mt-6">
+    <h2 class="text-2xl font-semibold text-gray-700 mb-4">New Place</h2>
+    <form id="placeForm" [formGroup]="formFields" (ngSubmit)="save()">
+        <div class="mb-4">
+            <label class="block text-gray-600 font-medium mb-2">Name<span class="text-red-500">*</span>:</label>
+            <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                placeholder="Insert your search"
+                class="w-full p-3 border border-gray-300 rounded"
+                formControlName="name"
+                required/>
+                @if(isValidField('name')){
+                    <span class="text-red-500 text-sm">Required Field</span>
+                }
+        </div>
+        <div class="mb-4">
+            <label class="block text-gray-600 font-medium mb-2">Category<span class="text-red-500">*</span>:</label>
+            <select 
+                name="category" 
+                id="category" 
+                formControlName="category"
+                class="w-full p-3 border border-gray-300 rounded">
+                <option [ngValue]="null" disabled>Select category</option>
+                @for (item of categories; track item.id) {
+                    <option [ngValue]="item.name">{{item.name}}</option>
+                }
+            </select>
+            @if(isValidField('category')){
+                <span class="text-red-500 text-sm">Required Field</span>
+            }
+        </div>
+        <div class="mb-4">
+            <label class="block text-gray-600 font-medium mb-2">Location<span class="text-red-500">*</span>:</label>
+            <input 
+                type="text" 
+                id="location" 
+                name="location" 
+                placeholder="Insert your location"
+                class="w-full p-3 border border-gray-300 rounded"
+                formControlName="location"
+                required/>
+            @if(isValidField('location')){
+                <span class="text-red-500 text-sm">Required Field</span>
+            }
+        </div>
+        <div class="mb-4">
+            <label class="block text-gray-600 font-medium mb-2">Url Photo<span class="text-red-500">*</span>:</label>
+            <input 
+                type="text" 
+                id="urlPhoto" 
+                name="urlPhoto" 
+                placeholder="Insert url photo"
+                class="w-full p-3 border border-gray-300 rounded"
+                formControlName="urlPhoto"
+                required/>
+            @if(isValidField('urlPhoto')){
+                <span class="text-red-500 text-sm">Required Field</span>
+            }
+        </div>
+        <div class="mb-4">
+            <label class="block text-gray-600 font-medium mb-2">Review<span class="text-red-500">*</span>:</label>
+            <select 
+                name="review" 
+                id="review" 
+                formControlName="review"
+                class="w-full p-3 border border-gray-300 rounded">
+                <option [ngValue]="0" disabled>Select Review</option>
+                <option [ngValue]="1" >Muito Ruim</option>
+                <option [ngValue]="2" >Ruim</option>
+                <option [ngValue]="3" >Normal</option>
+                <option [ngValue]="4" >Bom</option>
+                <option [ngValue]="5" >Muito Bom</option>
+            </select>
+            @if(isValidFieldNumber('review')){
+                <span class="text-red-500 text-sm">Required Field</span>
+            }
+        </div>
+        
+        <button type="submit" class="w-full text-white bg-blue-600 font-semibold p-3 rounded shadow hover:bg-blue-700">
+            Save
+        </button>
+    </form>
+</div>

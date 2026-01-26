@@ -8,4 +8,5 @@ import { Component, signal } from '@angular/core';
 })
 export class App {
   protected readonly title = signal('vacation-app');
+  static BASE_URL = 'http://localhost:3000/'
 }

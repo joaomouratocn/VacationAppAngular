@@ -1,0 +1,35 @@
+<div class="p-6 max-w-lg mx-auto bg-white shadow-lg rounded-lg mt-6">
+  <form [formGroup]="formFields" (submit)="search()" class="flex gap-4 items-center justify-center">
+    <input
+      type="text"
+      id="searchTerm"
+      name="searchTerm"
+      formControlName="searchTerm"
+      placeholder="Insert your search"
+      class="flex-1 border border-gray-400 rounded px-1"
+    />
+    <select name="category" id="category" formControlName="category" class="flex-1">
+      <option [ngValue]="null" disabled>Select Category</option>
+      @for (item of categories; track item.id) {
+        <option [ngValue]="item.id">{{ item.name }}</option>
+      }
+    </select>
+    <button
+      type="submit"
+      class="flex-1 bg-blue-600 p-0.5 text-white font-semibold rounded cursor-pointer hover:"
+    >
+      Search
+    </button>
+  </form>
+</div>
+
+<div
+  id="placesList"
+  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 p-6 max-w-lg mx-auto bg-white shadow-lg rounded-lg mt-6 gap-2.5"
+>
+  @for (item of places; track item.id) {
+    <div class="bg-white shadow rounded overflow-hidden">
+      <img [alt]="item.name" [src]="item.urlPhoto" class="w-full h-40 object-cover" />
+    </div>
+  }
+</div>

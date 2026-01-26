@@ -1,22 +1,27 @@
-<div class="p-6 max-w-lg mx-auto bg-white shadow-lg rounded-lg mt-6">
-  <form [formGroup]="formFields" (submit)="search()" class="flex gap-4 items-center justify-center">
+<div class="p-6 max-w-5xl mx-auto bg-white shadow-lg rounded-lg mt-6">
+  <form (ngSubmit)="search()" class="flex gap-4 items-center justify-center">
     <input
       type="text"
-      id="searchTerm"
-      name="searchTerm"
-      formControlName="searchTerm"
+      id="name"
+      name="name"
+      [(ngModel)]="name"
       placeholder="Insert your search"
-      class="flex-1 border border-gray-400 rounded px-1"
+      class="flex-1 border border-gray-400 rounded p-1"
     />
-    <select name="category" id="category" formControlName="category" class="flex-1">
-      <option [ngValue]="null" disabled>Select Category</option>
+    <select
+      name="category"
+      id="category"
+      [(ngModel)]="category"
+      class="flex-1 border rounded text-gray-500 p-1"
+    >
+      <option [value]="null">All Categories</option>
       @for (item of categories; track item.id) {
-        <option [ngValue]="item.id">{{ item.name }}</option>
+        <option [value]="item.name">{{ item.name }}</option>
       }
     </select>
     <button
       type="submit"
-      class="flex-1 bg-blue-600 p-0.5 text-white font-semibold rounded cursor-pointer hover:"
+      class="flex-1 bg-blue-600 text-white font-semibold rounded cursor-pointer p-1 hover:bg-blue-400"
     >
       Search
     </button>
@@ -25,11 +30,21 @@
 
 <div
   id="placesList"
-  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 p-6 max-w-lg mx-auto bg-white shadow-lg rounded-lg mt-6 gap-2.5"
+  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 p-6 max-w-5xl mx-auto bg-white shadow-lg rounded-lg mt-6 gap-2.5"
 >
   @for (item of places; track item.id) {
-    <div class="bg-white shadow rounded overflow-hidden">
+    <div class="flex flex-col gap-2 bg-white shadow rounded overflow-hidden p-2.5 w-full">
       <img [alt]="item.name" [src]="item.urlPhoto" class="w-full h-40 object-cover" />
+      <div class="flex flex-col">
+        <span class="text-xl font-semibold">{{ item.name }}</span>
+        <span class="text-gray-400"
+          >Category: <span class="font-semibold text-gray-700">{{ item.category }}</span></span
+        >
+        <span class="text-gray-400"
+          >Location: <span class="font-semibold text-gray-700">{{ item.location }}</span></span
+        >
+        <span class="text-yellow-400" [innerHTML]="gettotStart(item)"></span>
+      </div>
     </div>
   }
 </div>

@@ -1,35 +1,48 @@
 {
   "places": [
     {
-      "id": "5b40",
-      "name": "teste",
-      "category": "Beach",
-      "location": "Ubatuba-SP",
+      "id": "a5e0",
+      "name": "Praia Grande",
+      "category": "Praias",
+      "location": "Ubatuba - SP",
       "urlPhoto": "https://www.curiosidadesdeubatuba.com.br/ubatuba/wp-content/uploads/2017/06/Praia-Grande-de-Ubatuba.jpg",
       "review": 5
     },
     {
-      "id": "5703",
-      "name": "test-token",
-      "category": "Beach",
-      "location": "Ubatuba-SP",
-      "urlPhoto": "https://www.curiosidadesdeubatuba.com.br/ubatuba/wp-content/uploads/2017/06/Praia-Grande-de-Ubatuba.jpg",
+      "id": "fe11",
+      "name": "Praia do Itamanbuca",
+      "category": "Praias",
+      "location": "Ubatuba - SP",
+      "urlPhoto": "https://i0.wp.com/caminhosdosup.com.br/wp-content/uploads/2021/07/DJI_0834.jpg?resize=710%2C532&ssl=1",
       "review": 5
     },
     {
-      "id": "5704",
-      "name": "test-token",
-      "category": "Beach",
-      "location": "Ubatuba-SP",
-      "urlPhoto": "https://www.curiosidadesdeubatuba.com.br/ubatuba/wp-content/uploads/2017/06/Praia-Grande-de-Ubatuba.jpg",
-      "review": 5
+      "id": "6ee2",
+      "name": "Pedra do Bau",
+      "category": "Montanhas",
+      "location": "São Paulo - SP",
+      "urlPhoto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO8eRidC4udf8CdC7Luvi_EIw1IHBYGXnCxg&s",
+      "review": 4
+    },
+    {
+      "id": "60be",
+      "name": "Pico do Jaraguá",
+      "category": "Montanhas",
+      "location": "São Paulo - SP",
+      "urlPhoto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXru8n49DuWou4cnnRxxUmTEL0o0O1Es_B8w&s",
+      "review": 4
     }
   ],
   "categories": [
     {
-      "id": "6081",
-      "name": "Beach",
-      "description": "The best beach for your family"
+      "id": "85b2",
+      "name": "Praias",
+      "description": "As Melhores Praias de 2026"
+    },
+    {
+      "id": "b707",
+      "name": "Montanhas",
+      "description": "As Melhores Montanhas de 2026"
     }
   ]
 }

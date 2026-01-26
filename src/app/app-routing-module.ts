@@ -1,13 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { HomePage } from './home-page/home-page';
 
 const routes: Routes = [
-  {path:'', redirectTo:'pages', pathMatch:'full'},
-  {path:'', loadChildren: () => import('./template/template-module').then(m => m.TemplateModule)}
+  { path: '', component: HomePage },
+  {
+    path: 'pages',
+    loadChildren: () => import('./template/template-module').then((m) => m.TemplateModule),
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

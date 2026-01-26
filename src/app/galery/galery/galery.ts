@@ -3,7 +3,6 @@ import { PlaceService } from '../../places/place-service';
 import { PlaceModel } from '../../places/place-model';
 import { CategoryModel } from '../../categories/category-model';
 import { CategoryService } from '../../categories/category-service';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-galery',
@@ -12,10 +11,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
   styleUrl: './galery.css',
 })
 export class Galery {
-  formFields = new FormGroup({
-    searchTerm: new FormControl('', Validators.required),
-    category: new FormControl(null, Validators.required),
-  });
+  name: string = '';
+  category: string | null = null;
   categories: CategoryModel[] = [];
   places: PlaceModel[] = [];
 
@@ -26,14 +23,21 @@ export class Galery {
 
   ngOnInit() {
     this.categoryService.getAll().subscribe({
-      next: (categories) => (this.categories = categories),
+      next: (categories) => {
+        this.categories = categories;
+      },
       error: (erro) => console.log(erro),
     });
-    this.placeService.getAll().subscribe({
+  }
+
+  search() {
+    this.placeService.getAllFiltered(this.name, this.category).subscribe({
       next: (places) => (this.places = places),
       error: (erro) => console.log(erro),
     });
   }
 
-  search() {}
+  gettotStart(place: PlaceModel): string {
+    return '&#9733'.repeat(place.review || 0) + '&#9734'.repeat(5 - (place.review || 0));
+  }
 }

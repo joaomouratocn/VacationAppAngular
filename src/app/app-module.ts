@@ -4,10 +4,12 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { provideHttpClient, withFetch } from '@angular/common/http';
+import { HomePage } from './home-page/home-page';
 
 @NgModule({
   declarations: [
-    App
+    App,
+    HomePage
   ],
   imports: [
     BrowserModule,

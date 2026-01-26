@@ -3,18 +3,10 @@ import { CommonModule } from '@angular/common';
 
 import { GaleryRoutingModule } from './galery-routing-module';
 import { Galery } from './galery/galery';
-import { ɵInternalFormsSharedModule, ReactiveFormsModule } from "@angular/forms";
-
+import { ɵInternalFormsSharedModule, ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 @NgModule({
-  declarations: [
-    Galery
-  ],
-  imports: [
-    CommonModule,
-    GaleryRoutingModule,
-    ɵInternalFormsSharedModule,
-    ReactiveFormsModule
-]
+  declarations: [Galery],
+  imports: [CommonModule, GaleryRoutingModule, FormsModule],
 })
-export class GaleryModule { }
+export class GaleryModule {}

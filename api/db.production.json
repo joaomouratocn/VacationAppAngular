@@ -1,0 +1,15 @@
+{
+  "places": [],
+  "categories": [
+    {
+      "id": "85b2",
+      "name": "Praias",
+      "description": "As Melhores Praias de 2026"
+    },
+    {
+      "id": "b707",
+      "name": "Montanhas",
+      "description": "As Melhores Montanhas de 2026"
+    }
+  ]
+}

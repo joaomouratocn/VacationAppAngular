@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { PlaceModel } from './place-model';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { App } from '../app';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -12,11 +12,11 @@ export class PlaceService {
   constructor(private httpClient: HttpClient) {}
 
   save(place: PlaceModel): Observable<PlaceModel> {
-    return this.httpClient.post<PlaceModel>(App.BASE_URL + this.path, place);
+    return this.httpClient.post<PlaceModel>(environment.apiUrl + this.path, place);
   }
 
   getAll() {
-    return this.httpClient.get<PlaceModel[]>(App.BASE_URL + this.path);
+    return this.httpClient.get<PlaceModel[]>(environment.apiUrl + this.path);
   }
 
   getAllFiltered(name: string, category: string | null): Observable<PlaceModel[]> {
@@ -28,6 +28,6 @@ export class PlaceService {
       params = params.set('category', category);
     }
 
-    return this.httpClient.get<PlaceModel[]>(App.BASE_URL + this.path, { params: params });
+    return this.httpClient.get<PlaceModel[]>(environment.apiUrl + this.path, { params: params });
   }
 }

@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { CategoryModel } from './category-model';
 import { Observable } from 'rxjs';
-import { App } from '../app';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -12,10 +12,10 @@ export class CategoryService {
   constructor(private httpClient: HttpClient) {}
 
   save(category: CategoryModel): Observable<CategoryModel> {
-    return this.httpClient.post<CategoryModel>(App.BASE_URL + this.path, category);
+    return this.httpClient.post<CategoryModel>(environment.apiUrl + this.path, category);
   }
 
   getAll(): Observable<CategoryModel[]> {
-    return this.httpClient.get<CategoryModel[]>(App.BASE_URL + this.path);
+    return this.httpClient.get<CategoryModel[]>(environment.apiUrl + this.path);
   }
 }

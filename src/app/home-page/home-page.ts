@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ProfileModel } from './profile-model';
 import { Router } from '@angular/router';
+import { AuthgoogleService } from '../authgoogle-service';
 
 @Component({
   selector: 'app-home-page',
@@ -9,17 +10,24 @@ import { Router } from '@angular/router';
   styleUrl: './home-page.css',
 })
 export class HomePage {
-  profile: ProfileModel | undefined = { name: 'teste', email: 'teste' };
-
-  constructor(private router: Router) {}
+  profile: ProfileModel | undefined;
+  constructor(
+    private router: Router,
+    private loginService: AuthgoogleService,
+  ) {}
 
   navigate() {
     this.router.navigate(['/pages/galery']);
   }
 
-  loginWithGoogle() {}
+  loginWithGoogle() {
+    this.loginService.login();
+  }
 
   isLoggedIn() {
+    const googleData = this.loginService.getLoggedProfile();
+    console.log(googleData);
+    this.profile = this.loginService.getLoggedProfile();
     return !!this.profile;
   }
 }

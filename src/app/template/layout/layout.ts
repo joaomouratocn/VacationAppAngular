@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { LayoutProps } from '../layout/layout-props';
 import { ActivatedRoute, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { AuthgoogleService } from '../../authgoogle-service';
 
 @Component({
   selector: 'app-layout',
@@ -15,6 +16,7 @@ export class Layout {
   constructor(
     private router: Router,
     private actRouter: ActivatedRoute,
+    private logoutService: AuthgoogleService,
   ) {}
 
   ngOnInit() {
@@ -33,5 +35,9 @@ export class Layout {
     }
 
     return childRoute?.snapshot.data as LayoutProps;
+  }
+
+  logout() {
+    this.logoutService.logout();
   }
 }

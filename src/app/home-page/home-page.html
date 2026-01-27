@@ -1,5 +1,5 @@
 <div
-  class="bg-linear-to-r from-blue-500 to-blue-700 text-white flex flex-col justify-center items-center gap-1.5"
+  class="bg-linear-to-r from-blue-500 to-blue-700 text-white flex flex-col justify-center items-center gap-1.5 p-10"
 >
   <div class="text-center">
     <h1 class="text-4xl font-bold mb-4">Welcome your favorite place list</h1>
@@ -14,7 +14,7 @@
     }
     @if (!isLoggedIn()) {
       <button
-        (click)="navigate()"
+        (click)="loginWithGoogle()"
         class="bg-white text-blue-700 font-bold py-3 px-8 rounded-full hover:bg-gray-100 flex space-x-3 items-center cursor-pointer"
       >
         <img
